@@ -1,0 +1,14 @@
+#Node
+node_modules/
+npm-debug.log*
+dist/
+build/
+runtimes/
+
+#Shitposting
+ideas-testing-grounds/
+
+
+#all environment variables
+*.env
+.env.*

@@ -1,0 +1,6 @@
+My friend worked on this project from a debian machine
+whereas I used a windows machine. Hence nodejs is also installed as pre-built binaries.
+This way both of us can run our environments and test seperately at the same time.
+
+Versions used:
+npm: 9.2.0
