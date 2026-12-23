@@ -17,7 +17,7 @@
   <img src="https://img.shields.io/badge/Firmware-Arduino%20C%2B%2B-00979D?logo=arduino&logoColor=white" alt="Arduino C++" />
   <img src="https://img.shields.io/badge/Camera-AI%20Thinker-2563EB" alt="AI Thinker" />
   <img src="https://img.shields.io/badge/Network-Wi--Fi-0EA5E9" alt="Wi-Fi" />
-  <img src="https://img.shields.io/badge/Stage-Hardware%20Prototype-F59E0B" alt="Prototype" />
+  <img src="https://img.shields.io/badge/Hardware-Ready%20%26%20Tested-16A34A" alt="Hardware ready and tested" />
 </p>
 
 ---
@@ -28,7 +28,51 @@
 
 The repository also contains backend/ and frontend/ directories, but those are currently placeholders. The committed application is the ESP32-CAM firmware; a Node/Express backend, React dashboard, database, push-button event flow, and visitor-notification system are not implemented in this repository yet.
 
-> **Current status:** The ESP32-CAM web camera firmware is present. The backend and frontend are not yet implemented. This README describes the code that exists today and identifies the next steps without presenting planned functionality as completed.
+> **Current hardware status — ready and tested:** The project owner confirms that the physical ESP32-CAM hardware assembly is complete, has been tested, and is working correctly. The working hardware setup is ready. This confirmation refers to the hardware and camera functions on the assembled device; it does not mean that the unfinished React, Node.js, or database layers in this repository are complete.
+
+
+## Hardware completion status
+
+<details open>
+<summary><strong>Hardware build: complete and working</strong></summary>
+
+The physical hardware for this project is **assembled, ready, and tested**. As confirmed by the project owner, the hardware setup is working correctly and the current hardware functions are operating as expected.
+
+| Hardware milestone | Status |
+|---|---|
+| ESP32-CAM hardware assembly | ✅ Complete |
+| Camera module and board setup | ✅ Ready |
+| Wi-Fi camera setup | ✅ Tested by the project owner |
+| Camera web interface and stream | ✅ Reported working |
+| Hardware readiness | ✅ Ready for demonstration |
+
+**Scope clarification:** This is the verified status of the physical hardware build as reported by the project owner. The `backend/` and `frontend/` folders in this repository are still placeholders; a MERN application, database, user login, and cloud notifications have not been implemented here.
+
+</details>
+
+## Hardware gallery
+
+### ESP32-CAM module
+
+<p align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/ESP32-CAM.jpg" alt="ESP32-CAM module reference photograph" width="430" />
+</p>
+
+<p align="center"><sub>Representative ESP32-CAM board photograph for hardware reference — not a photograph of the project's assembled unit. Photo by <a href="https://commons.wikimedia.org/wiki/User:Nowforever">Nowforever</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</sub></p>
+
+### Board pinout reference
+
+<p align="center">
+  <img src="assets/esp32cam-pinout.svg" alt="AI Thinker ESP32-CAM board pinout reference" width="100%" />
+</p>
+
+### Programming and wiring reference
+
+<p align="center">
+  <img src="assets/esp32cam-programming-wiring.svg" alt="ESP32-CAM serial programming and power wiring reference" width="100%" />
+</p>
+
+> The diagrams above are reference visuals for the AI Thinker ESP32-CAM board selected in this repository. They are not photographs of your specific assembled hardware. For a future project showcase, replace or supplement them with your own clear photos of the completed physical build and a screenshot of its working camera stream.
 
 ## Project preview
 
@@ -180,7 +224,9 @@ Mern-ESP-Doorbell/
 ├── assets/
 │   ├── doorbell-banner.svg
 │   ├── esp32cam-architecture.svg
-│   └── camera-endpoints.svg
+│   ├── camera-endpoints.svg
+│   ├── esp32cam-pinout.svg
+│   └── esp32cam-programming-wiring.svg
 │
 ├── ESP-CAM-MODULE/
 │   ├── CameraWebServer.ino   # Camera initialization and Wi-Fi setup

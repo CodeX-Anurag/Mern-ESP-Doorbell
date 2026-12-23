@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+<title id="title">ESP32-CAM programming wiring reference</title>
+<desc id="desc">UART programmer connections to an AI Thinker ESP32-CAM, with separate stable 5 volt board power and GPIO0 to ground only during flashing.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07172d"/><stop offset="1" stop-color="#16264a"/></linearGradient>
+ <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#67e8f9"/></marker>
+</defs>
+<rect width="1200" height="650" rx="28" fill="url(#bg)"/>
+<text x="60" y="65" font-family="Arial" font-size="32" font-weight="700" fill="#f8fafc">ESP32-CAM · Programming connections</text>
+<text x="60" y="98" font-family="Arial" font-size="16" fill="#94a3b8">UART wiring reference for flashing the AI Thinker board</text>
+<rect x="85" y="160" width="390" height="300" rx="22" fill="#12382f" stroke="#4ade80" stroke-width="3"/>
+<text x="280" y="198" font-family="Arial" font-size="22" font-weight="700" fill="#dcfce7" text-anchor="middle">AI THINKER ESP32-CAM</text>
+<rect x="220" y="222" width="120" height="74" rx="15" fill="#0b1220" stroke="#94a3b8" stroke-width="3"/>
+<circle cx="280" cy="259" r="26" fill="#020617" stroke="#38bdf8" stroke-width="5"/>
+<text x="280" y="330" font-family="Arial" font-size="14" fill="#bbf7d0" text-anchor="middle">OV2640 camera</text>
+<g font-family="Arial" font-size="17" font-weight="700">
+ <rect x="112" y="354" width="150" height="42" rx="9" fill="#164e63"/><text x="187" y="381" fill="#cffafe" text-anchor="middle">U0R / GPIO3</text>
+ <rect x="298" y="354" width="150" height="42" rx="9" fill="#164e63"/><text x="373" y="381" fill="#cffafe" text-anchor="middle">U0T / GPIO1</text>
+ <rect x="112" y="408" width="150" height="36" rx="9" fill="#334155"/><text x="187" y="432" fill="#f8fafc" text-anchor="middle">GND</text>
+ <rect x="298" y="408" width="150" height="36" rx="9" fill="#854d0e"/><text x="373" y="432" fill="#fef3c7" text-anchor="middle">5V</text>
+</g>
+<rect x="740" y="160" width="360" height="230" rx="22" fill="#1e2d53" stroke="#818cf8" stroke-width="3"/>
+<text x="920" y="198" font-family="Arial" font-size="22" font-weight="700" fill="#e0e7ff" text-anchor="middle">USB-to-TTL ADAPTER</text>
+<g font-family="Arial" font-size="17" font-weight="700">
+ <rect x="780" y="230" width="280" height="42" rx="9" fill="#164e63"/><text x="920" y="257" fill="#cffafe" text-anchor="middle">TXD · 3.3V logic</text>
+ <rect x="780" y="286" width="280" height="42" rx="9" fill="#164e63"/><text x="920" y="313" fill="#cffafe" text-anchor="middle">RXD · 3.3V logic</text>
+ <rect x="780" y="342" width="280" height="30" rx="9" fill="#334155"/><text x="920" y="363" fill="#f8fafc" text-anchor="middle">GND</text>
+</g>
+<path d="M780 251 H650 V375 H262" fill="none" stroke="#f59e0b" stroke-width="5" marker-end="url(#a)"/>
+<text x="645" y="354" text-anchor="middle" font-family="Arial" font-size="13" fill="#fcd34d">TXD → U0R</text>
+<path d="M780 307 H690 V397 H448" fill="none" stroke="#22d3ee" stroke-width="5" marker-end="url(#a)"/>
+<text x="685" y="422" text-anchor="middle" font-family="Arial" font-size="13" fill="#67e8f9">RXD ← U0T</text>
+<path d="M780 357 H710 V426 H262" fill="none" stroke="#cbd5e1" stroke-width="4"/>
+<text x="700" y="449" text-anchor="middle" font-family="Arial" font-size="13" fill="#e2e8f0">Common GND</text>
+<rect x="740" y="424" width="360" height="82" rx="16" fill="#422006" stroke="#f59e0b" stroke-width="2"/>
+<text x="920" y="454" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#fef3c7">STABLE 5V POWER SUPPLY</text>
+<text x="920" y="481" text-anchor="middle" font-family="Arial" font-size="14" fill="#fde68a">5V → ESP32-CAM 5V · GND → common GND</text>
+<path d="M740 467H630V426H448" fill="none" stroke="#f59e0b" stroke-width="5" marker-end="url(#a)"/>
+<rect x="85" y="520" width="1015" height="88" rx="16" fill="#3f1724" stroke="#fb7185" stroke-width="2"/>
+<text x="115" y="554" font-family="Arial" font-size="18" font-weight="700" fill="#ffe4e6">FLASH MODE</text>
+<text x="115" y="582" font-family="Arial" font-size="16" fill="#fecdd3">Connect GPIO0 to GND only while entering upload / flashing mode. After uploading, disconnect GPIO0 from GND and reset the board to boot normally.</text>
+<text x="600" y="633" text-anchor="middle" font-family="Arial" font-size="12" fill="#94a3b8">Use 3.3V UART logic and a regulated 5V supply with adequate current; follow your adapter and board documentation.</text>
+</svg>
