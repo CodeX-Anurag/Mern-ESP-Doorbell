@@ -281,7 +281,7 @@ The following are ideas for the next development phase, not features currently i
 
 ## License
 
-This repository includes a GNU General Public License v3.0 license file. See LICENSE for the exact terms.
+This repository includes a GNU General Public License v3.0 license file. See LICENSE for the exact  terms.
 
 ## Author
 
