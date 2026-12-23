@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" role="img" aria-labelledby="title desc">
+<title id="title">MERN ESP Doorbell project banner</title>
+<desc id="desc">A dark technical banner introducing an ESP32-CAM Wi-Fi camera prototype with a live camera preview and embedded web controls.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07152e"/><stop offset=".58" stop-color="#0b1f3d"/><stop offset="1" stop-color="#10163b"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132b50"/><stop offset="1" stop-color="#0b1830"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="390" rx="26" fill="url(#bg)"/>
+<circle cx="1030" cy="40" r="210" fill="#2563eb" opacity=".12"/>
+<circle cx="1140" cy="315" r="190" fill="#06b6d4" opacity=".1"/>
+<path d="M0 300 C230 250 350 370 620 310 S1000 245 1200 300" fill="none" stroke="#1e40af" stroke-width="2" opacity=".6"/>
+<g transform="translate(70 76)" filter="url(#glow)">
+  <rect x="0" y="18" width="180" height="145" rx="25" fill="#102d54" stroke="#22d3ee" stroke-width="3"/>
+  <rect x="18" y="0" width="78" height="24" rx="9" fill="#22d3ee"/>
+  <circle cx="90" cy="89" r="52" fill="#07162d" stroke="#67e8f9" stroke-width="8"/>
+  <circle cx="90" cy="89" r="29" fill="#152f55" stroke="#38bdf8" stroke-width="5"/>
+  <circle cx="90" cy="89" r="12" fill="#020617"/>
+  <circle cx="102" cy="76" r="6" fill="#bae6fd"/>
+  <path d="M25 130h22m86 0h22" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g font-family="Arial, Helvetica, sans-serif" fill="#f8fafc">
+  <text x="310" y="116" font-size="25" font-weight="700" letter-spacing="3" fill="#67e8f9">IOT • EMBEDDED • CAMERA</text>
+  <text x="305" y="190" font-size="64" font-weight="800">MERN ESP</text>
+  <text x="305" y="257" font-size="64" font-weight="800" fill="url(#accent)">DOORBELL</text>
+  <text x="310" y="300" font-size="22" fill="#cbd5e1">ESP32-CAM Wi-Fi Camera Prototype</text>
+  <text x="310" y="337" font-size="16" fill="#94a3b8">Live preview • Still capture • Camera controls • MJPEG stream</text>
+</g>
+<g transform="translate(825 64)">
+  <rect width="310" height="258" rx="22" fill="url(#panel)" stroke="#365b91" stroke-width="2"/>
+  <rect x="18" y="18" width="274" height="32" rx="9" fill="#09162d"/>
+  <circle cx="36" cy="34" r="5" fill="#fb7185"/><circle cx="54" cy="34" r="5" fill="#fbbf24"/><circle cx="72" cy="34" r="5" fill="#34d399"/>
+  <rect x="22" y="68" width="266" height="134" rx="13" fill="#07172c" stroke="#1e4b79"/>
+  <rect x="34" y="80" width="242" height="110" rx="10" fill="#0f2e50"/>
+  <path d="M35 169 L101 123 L144 153 L204 102 L276 162 V190 H35Z" fill="#155e75" opacity=".75"/>
+  <circle cx="216" cy="106" r="16" fill="#0e7490" opacity=".75"/>
+  <circle cx="216" cy="106" r="7" fill="#a5f3fc"/>
+  <path d="M120 106h38m-19-19v38" stroke="#67e8f9" stroke-width="3" stroke-linecap="round"/>
+  <rect x="22" y="215" width="122" height="25" rx="8" fill="#164e63"/>
+  <rect x="154" y="215" width="134" height="25" rx="8" fill="#312e81"/>
+  <text x="83" y="232" text-anchor="middle" font-family="Arial" font-size="12" font-weight="700" fill="#cffafe">CAMERA UI</text>
+  <text x="221" y="232" text-anchor="middle" font-family="Arial" font-size="12" font-weight="700" fill="#e0e7ff">STREAM :81</text>
+</g>
+<text x="600" y="375" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#64748b">A hardware-first prototype • React and Node.js integration planned, not yet implemented</text>
+</svg>

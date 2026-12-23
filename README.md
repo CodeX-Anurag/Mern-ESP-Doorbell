@@ -1,394 +1,246 @@
-# ESP32-CAM Smart Doorbell — React + Node.js
+<!-- Project visuals are stored in /assets. Keep these relative paths when moving the README. -->
 
 <p align="center">
-  <img src="assets/doorbell-banner.svg" alt="ESP32-CAM smart doorbell project overview" width="100%" />
+  <img src="assets/doorbell-banner.svg" alt="MERN ESP Doorbell - ESP32-CAM camera server project banner" width="100%" />
+</p>
+
+<h1 align="center">MERN ESP Doorbell</h1>
+
+<p align="center">
+  <strong>An ESP32-CAM based Wi-Fi camera prototype and starting point for a smart doorbell.</strong>
+  <br />
+  Capture and view camera output over your local network using the ESP32 camera web server.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Frontend-React%2018-61DAFB?logo=react&logoColor=111827" alt="React 18" />
-  <img src="https://img.shields.io/badge/Build-Vite%205-646CFF?logo=vite&logoColor=white" alt="Vite 5" />
-  <img src="https://img.shields.io/badge/Backend-Node.js-339933?logo=nodedotjs&logoColor=white" alt="Node.js" />
-  <img src="https://img.shields.io/badge/API-Express%204-111827?logo=express&logoColor=white" alt="Express 4" />
   <img src="https://img.shields.io/badge/Hardware-ESP32--CAM-E7352C?logo=espressif&logoColor=white" alt="ESP32-CAM" />
-  <img src="https://img.shields.io/badge/Status-Prototype-orange" alt="Prototype" />
+  <img src="https://img.shields.io/badge/Firmware-Arduino%20C%2B%2B-00979D?logo=arduino&logoColor=white" alt="Arduino C++" />
+  <img src="https://img.shields.io/badge/Camera-AI%20Thinker-2563EB" alt="AI Thinker" />
+  <img src="https://img.shields.io/badge/Network-Wi--Fi-0EA5E9" alt="Wi-Fi" />
+  <img src="https://img.shields.io/badge/Stage-Hardware%20Prototype-F59E0B" alt="Prototype" />
 </p>
 
-A Wi-Fi-enabled smart doorbell prototype that uses an **ESP32-CAM and a physical push button** to capture a visitor image, send it to a Node.js backend, and notify a React dashboard in real time.
-
-The project brings together embedded hardware, HTTP image transfer, local file storage, WebSockets, and a browser-based dashboard.
-
-> **Stack note:** The repository name contains “MERN”, but the current backend does **not** use MongoDB. It currently stores image files on the local filesystem; the implemented stack is ESP32-CAM + React + Node.js + Express.
-
-> **Implementation status:** The repository contains the main hardware, backend, and frontend pieces. There is currently an upload-format mismatch between the ESP32 sketch and the backend route (explained below), so button-to-dashboard image delivery needs that integration issue fixed before the full flow works end to end.
-
 ---
 
-## Contents
+## About the project
 
-- [Overview](#overview)
-- [How It Works](#how-it-works)
-- [Hardware Wiring](#hardware-wiring)
-- [Visual Assets](#visual-assets)
-- [Features](#features)
-- [Technology Stack](#technology-stack)
-- [Hardware Requirements](#hardware-requirements)
-- [Wiring](#wiring)
-- [Software Requirements](#software-requirements)
-- [Getting Started](#getting-started)
-- [Configure the ESP32-CAM](#configure-the-esp32-cam)
-- [Backend API and WebSocket](#backend-api-and-websocket)
-- [Important Integration Note](#important-integration-note)
-- [Project Structure](#project-structure)
-- [Troubleshooting](#troubleshooting)
-- [Security Notes](#security-notes)
-- [Possible Improvements](#possible-improvements)
+**MERN ESP Doorbell** is an ESP32-CAM camera prototype intended to serve as the hardware foundation for a connected doorbell. The current firmware connects an AI Thinker ESP32-CAM board to Wi-Fi, starts the camera web interface, and exposes camera-control, still-image capture, and MJPEG stream endpoints.
 
----
+The repository also contains backend/ and frontend/ directories, but those are currently placeholders. The committed application is the ESP32-CAM firmware; a Node/Express backend, React dashboard, database, push-button event flow, and visitor-notification system are not implemented in this repository yet.
 
-## Overview
+> **Current status:** The ESP32-CAM web camera firmware is present. The backend and frontend are not yet implemented. This README describes the code that exists today and identifies the next steps without presenting planned functionality as completed.
 
-A conventional doorbell only tells you that someone has pressed the button. This project is designed to add a visual notification:
-
-1. A visitor presses the physical button connected to the ESP32-CAM.
-2. The ESP32-CAM captures a JPEG image.
-3. The device attempts to send the image to the backend over Wi-Fi.
-4. **When the backend accepts the request format**, Multer stores the image in its local `uploads/` directory.
-5. After a successful upload, the backend broadcasts a WebSocket alert to connected dashboard clients.
-6. The React dashboard receives the alert and loads the uploaded image from the backend.
-
-The current firmware/backend request-format mismatch prevents steps 4–6 from completing with the unmodified code. See [Important Integration Note](#important-integration-note).
-
-The current backend uses local file storage. **MongoDB is not part of the `mern-doorbell` repository's current backend implementation.**
-
-## How It Works
-
-The diagram below reflects the code currently committed to this repository. The amber dashed connection highlights the upload-format mismatch documented later in this README.
+## Project preview
 
 <p align="center">
-  <img src="assets/doorbell-architecture.svg" alt="Current smart doorbell software and hardware architecture, including the upload-format mismatch" width="100%" />
+  <img src="assets/esp32cam-architecture.svg" alt="Current ESP32-CAM camera-server architecture and planned web application extension" width="100%" />
 </p>
 
-```mermaid
-flowchart TD
-    A[Visitor presses push button] --> B[ESP32-CAM detects button press]
-    B --> C[Capture JPEG image]
-    C --> D[ESP32 sends raw image/jpeg]
-    D -. current mismatch .-> X[Backend expects multipart/form-data]
-    X --> E[Express + Multer upload route]
-    E --> F[Save file in backend/uploads]
-    F --> G[Broadcast WebSocket alert]
-    G --> H[React dashboard receives alert]
-    H --> I[Load visitor image over HTTP]
-    style X fill:#78350f,stroke:#f59e0b,color:#fff
-```
+## What is implemented
 
-The intended communication uses two channels:
+| Component | Current state | Details |
+|---|---|---|
+| ESP32-CAM firmware | Implemented | Arduino sketch initializes the camera and connects to Wi-Fi. |
+| Camera board profile | Implemented | AI Thinker pin mapping is selected in board_config.h. |
+| Camera web interface | Included | Browser interface is embedded in camera_index.h. |
+| Camera controls | Included | HTTP handlers expose status and camera-control endpoints. |
+| Still image capture | Included | A capture endpoint is registered. |
+| Live camera stream | Included | MJPEG stream server runs on a separate HTTP port. |
+| Node.js / Express backend | Not implemented | backend/server.js is currently empty. |
+| React frontend | Not implemented | frontend/package.json is currently empty. |
+| MongoDB / visitor history | Not implemented | No database integration is present. |
+| Doorbell button / notifications | Not implemented | No button-triggered alert flow is present in the current sketch. |
 
-- **HTTP (port 5000):** transfers the image from the ESP32-CAM to the backend.
-- **WebSocket (port 8080):** pushes a notification from the backend to the browser without repeatedly polling the server.
+## How the current system works
 
-## Features
+<p align="center">
+  <img src="assets/camera-endpoints.svg" alt="ESP32-CAM camera web server endpoints and browser access" width="100%" />
+</p>
 
-- Physical push-button input on ESP32-CAM GPIO 13.
-- Wi-Fi connection from the ESP32-CAM to the local network.
-- JPEG image capture using the ESP32 camera driver.
-- QVGA image configuration (320 × 240) in the supplied firmware.
-- Express upload endpoint using Multer disk storage.
-- Timestamp-based image filenames.
-- WebSocket notification broadcast to connected clients.
-- React dashboard that listens for alerts and displays the visitor image.
+1. The ESP32-CAM starts and initializes its camera using the selected AI Thinker pin configuration.
+2. The board joins the Wi-Fi network configured in the Arduino sketch.
+3. The firmware starts the camera HTTP server.
+4. The board prints its local IP address in the Serial Monitor.
+5. A browser on the same network can open the camera interface and access capture, status, control, and stream routes.
 
-> These are capabilities represented in the source code. The upload-format mismatch described in [Important Integration Note](#important-integration-note) must be resolved for the physical-button image flow to work end to end.
+### Server ports
 
-## Technology Stack
+The current firmware uses the default ESP-IDF HTTP server port (normally **80**) for the main camera interface and registers a second server on the next port (normally **81**) for the video stream.
 
-| Area | Technology |
-|---|---|
-| Embedded device | ESP32-CAM (AI Thinker pin configuration) |
-| Firmware | Arduino C++ / ESP32 Arduino core |
-| Frontend | React 18, Vite 5, JavaScript, CSS |
-| Backend | Node.js, Express 4 |
-| Image upload handling | Multer |
-| Real-time communication | WebSocket (`ws`) |
-| Image storage | Local filesystem (`backend/uploads/`) |
+- Main camera interface: http://<ESP32-CAM-IP>/
+- MJPEG stream: http://<ESP32-CAM-IP>:81/stream
 
-**Architecture clarification:** Although the repository is named `mern-doorbell`, the current `backend/package.json` does not include MongoDB or Mongoose. Images are written to disk, not to a database.
+Replace <ESP32-CAM-IP> with the IP address printed in the Serial Monitor.
 
-## Hardware Requirements
+## Hardware and software requirements
 
-- ESP32-CAM module (the firmware pin definitions are for the AI Thinker model).
-- Push button.
+### Hardware
+
+- AI Thinker ESP32-CAM board (the selected pin map in this repository).
+- USB-to-TTL programmer or a compatible ESP32-CAM upload board.
+- Stable 5 V power supply suitable for the ESP32-CAM board.
 - Jumper wires.
-- Stable power supply suitable for the ESP32-CAM.
-- USB-to-TTL serial adapter or another supported method to program the ESP32-CAM.
+- Wi-Fi network accessible to the board and your computer/phone.
 
-## Wiring
+### Software
 
-The firmware configures the button pin as `INPUT_PULLUP`:
+- Arduino IDE.
+- Espressif ESP32 board support installed in Arduino IDE.
+- A serial terminal / Arduino Serial Monitor.
+- A phone or computer with a browser on the same local network.
 
-| Push button connection | ESP32-CAM |
-|---|---|
-| One terminal | GPIO 13 |
-| Opposite terminal | GND |
+## Getting started
 
-With the internal pull-up enabled, the pin reads **HIGH** when the button is idle and **LOW** when it is pressed.
+### 1. Clone this repository
 
-Use a stable power source and check your ESP32-CAM board's programming and power requirements before connecting it. Do not connect the button to a power rail; the supplied sketch expects a GPIO-to-GND button connection.
+~~~bash
+git clone https://github.com/CodeX-Anurag/Mern-ESP-Doorbell.git
+cd Mern-ESP-Doorbell
+~~~
 
-### Hardware Wiring
+### 2. Install ESP32 board support
 
-<p align="center">
-  <img src="assets/doorbell-wiring.svg" alt="ESP32-CAM push-button wiring: GPIO 13 to one switch terminal and GND to the other" width="100%" />
-</p>
+Install the Espressif ESP32 platform in Arduino IDE using the Boards Manager. Select the **AI Thinker ESP32-CAM** board profile when compiling and uploading.
 
-This is a wiring reference based on the firmware pin definitions, not a photograph of a physical build.
+The repository's ESP-CAM-MODULE/board_config.h already selects:
 
-## Software Requirements
+~~~cpp
+#define CAMERA_MODEL_AI_THINKER
+~~~
 
-- Node.js and npm.
-- Arduino IDE with ESP32 board support installed.
-- The AI Thinker ESP32-CAM board selected in the Arduino IDE.
-- A computer and ESP32-CAM connected to the same Wi-Fi/LAN for local testing.
+The camera configuration comments also note that high-resolution operation requires PSRAM and an application partition with at least 3 MB of space. Use board settings appropriate for your exact module.
 
-The `esp_camera.h`, `WiFi.h`, and `HTTPClient.h` headers are used by the firmware and are provided through the ESP32 Arduino environment.
+### 3. Configure your Wi-Fi credentials
 
-## Getting Started
+Open:
 
-### 1. Clone the repository
+~~~text
+ESP-CAM-MODULE/CameraWebServer.ino
+~~~
 
-```bash
-git clone https://github.com/CodeX-Anurag/mern-doorbell.git
-cd mern-doorbell
-```
+Find the Wi-Fi configuration section and set your own network name and password:
 
-### 2. Start the backend
+~~~cpp
+const char *ssid = "YOUR_WIFI_NAME";
+const char *password = "YOUR_WIFI_PASSWORD";
+~~~
 
-Open a terminal:
+**Do not commit your real Wi-Fi password to GitHub.** Keep your local credentials out of the public repository. If a real password has already been committed to a public repository, change that Wi-Fi password; deleting it from the latest file does not remove it from earlier Git history.
 
-```bash
-cd backend
-npm install
-```
+### 4. Select the board and upload
 
-Create the directory used by Multer to store uploaded images:
+1. Connect the ESP32-CAM to the programmer, following the programming instructions for your board.
+2. In Arduino IDE, select **AI Thinker ESP32-CAM**.
+3. Select the correct serial port.
+4. Check the board's PSRAM and partition settings.
+5. Upload ESP-CAM-MODULE/CameraWebServer.ino.
+6. Open Serial Monitor at **115200 baud** and reset the board if required.
 
-```bash
-mkdir uploads
-```
+### 5. Open the camera page
 
-On Windows PowerShell, you can use:
+After the board connects to Wi-Fi, the Serial Monitor prints its local IP address. Open that address in a browser on the same network:
 
-```powershell
-New-Item -ItemType Directory -Force uploads
-```
+~~~text
+http://<ESP32-CAM-IP>/
+~~~
 
-Start the server:
+Use the camera page to preview the camera and test the controls available in the firmware. The separate stream endpoint is:
 
-```bash
-npm start
-```
+~~~text
+http://<ESP32-CAM-IP>:81/stream
+~~~
 
-The backend starts:
+If the page does not load, check the serial output, Wi-Fi connection, power supply, and that your phone/computer is on a network that can reach the ESP32-CAM.
 
-- Express HTTP server at `http://localhost:5000`.
-- WebSocket server at `ws://localhost:8080`.
+## Camera endpoints
 
-Keep this terminal running.
+The routes below are registered in ESP-CAM-MODULE/app_httpd.cpp. The main camera server uses HTTP GET handlers; the stream route is registered on the separate stream server.
 
-### 3. Start the frontend
+| Route | Port | Purpose |
+|---|---:|---|
+| / | 80 | Embedded camera control page |
+| /status | 80 | Camera status information |
+| /control | 80 | Camera setting controls |
+| /capture | 80 | Capture a still image |
+| /bmp | 80 | BMP image endpoint |
+| /xclk | 80 | Camera clock control |
+| /reg | 80 | Sensor register control |
+| /greg | 80 | Read sensor register |
+| /pll | 80 | Camera PLL configuration |
+| /resolution | 80 | Frame-size / resolution control |
+| /stream | 81 | Live MJPEG stream |
 
-Open a second terminal from the repository root:
+These endpoints are provided by the existing ESP32 camera-server implementation. They are not REST endpoints from a Node.js backend.
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
+## Repository structure
 
-Open the Vite development URL shown in the terminal. With the current Vite configuration, this is normally:
-
-```text
-http://localhost:5173
-```
-
-The dashboard connects to `ws://localhost:8080` and loads visitor images from `http://localhost:5000/`.
-
-Those URLs are hardcoded in `frontend/src/App.jsx` and are suitable for running the browser and backend on the same computer. When opening the dashboard from another device, replace `localhost` with the backend computer's LAN IP address. For an HTTPS deployment, use HTTPS for images and WSS for the WebSocket connection.
-
-### 4. Configure and upload the ESP32-CAM firmware
-
-Open `esp_doorbell.ino` in the Arduino IDE. Update the Wi-Fi credentials and backend address as described in [Configure the ESP32-CAM](#configure-the-esp32-cam), select the AI Thinker ESP32-CAM board, and upload the sketch.
-
-**Important:** Resolve the request-format mismatch in the next section before expecting a button press to upload an image successfully.
-
-## Configure the ESP32-CAM
-
-At the top of `esp_doorbell.ino`, replace the example Wi-Fi credentials:
-
-```cpp
-const char* ssid = "YOUR_WIFI_SSID";
-const char* password = "YOUR_WIFI_PASSWORD";
-```
-
-Set `serverUrl` to the **LAN IP address of the computer running the backend**:
-
-```cpp
-String serverUrl = "http://192.168.1.100:5000/upload";
-```
-
-The IP above is only an example. Replace it with your computer's actual local IP address.
-
-Do not use `localhost` or `127.0.0.1` in the ESP32-CAM URL: those addresses refer to the ESP32-CAM itself, not your computer. The computer and ESP32-CAM should be connected to a network that allows them to communicate.
-
-The supplied firmware uses the AI Thinker ESP32-CAM pin mapping and configures the camera for JPEG capture at QVGA resolution. The physical button is connected to GPIO 13 and GND.
-
-## Backend API and WebSocket
-
-The current backend exposes the following interfaces:
-
-### `POST /upload`
-
-- **URL:** `http://<backend-host>:5000/upload`
-- **Method:** `POST`
-- **Current request format:** `multipart/form-data`
-- **Expected form field:** `image` (a file)
-- **Upload handler:** `multer.single("image")`
-
-A successful upload returns a response similar to:
-
-```json
-{
-  "success": true,
-  "filename": "doorbell_2026-01-01T10-20-30.000Z.jpg"
-}
-```
-
-The filename shown above is an example; the backend generates it from the upload timestamp.
-
-### `GET /<filename>`
-
-The `uploads/` directory is exposed using Express static-file middleware. An uploaded file can therefore be requested at:
-
-```text
-http://<backend-host>:5000/<filename>
-```
-
-### WebSocket notifications
-
-- **URL:** `ws://<backend-host>:8080`
-- **Message type:** `alert`
-
-After an upload, the backend broadcasts a JSON message similar to:
-
-```json
-{
-  "type": "alert",
-  "image": "doorbell_example.jpg"
-}
-```
-
-The React dashboard listens for this message, displays the doorbell alert, and builds the image URL using the returned filename.
-
-## Important Integration Note
-
-There is one request-format mismatch in the committed source that should be fixed before testing the complete hardware-to-dashboard flow:
-
-**The ESP32-CAM currently sends a raw JPEG body.** In `esp_doorbell.ino`, the request is made like this:
-
-```cpp
-http.addHeader("Content-Type", "image/jpeg");
-int httpResponseCode = http.POST(fb->buf, fb->len);
-```
-
-**The backend currently expects a multipart file upload.** In `backend/server.js`, the route is:
-
-```js
-app.post("/upload", upload.single("image"), (req, res) => {
-  // Save and broadcast the uploaded file
-});
-```
-
-Multer's `upload.single("image")` expects a multipart form containing a file field named `image`; it does not parse the raw `image/jpeg` request sent by the current sketch.
-
-Choose one approach to make both sides agree:
-
-1. **Update the ESP32-CAM firmware** to send a `multipart/form-data` request containing a file field named `image`; or
-2. **Update the backend route** to accept a raw `image/jpeg` request body and save those bytes as a JPEG file without using Multer's multipart parser for that route.
-
-After making the change, test the upload endpoint independently, confirm that a file appears in `backend/uploads/`, and then test the live WebSocket notification in the browser.
-
-## Project Structure
-
-```text
-mern-doorbell/
+~~~text
+Mern-ESP-Doorbell/
 │
 ├── assets/
-│   ├── doorbell-banner.svg       # Project cover visual
-│   ├── doorbell-architecture.svg # Current data flow and upload caveat
-│   └── doorbell-wiring.svg       # GPIO 13 push-button wiring
+│   ├── doorbell-banner.svg
+│   ├── esp32cam-architecture.svg
+│   └── camera-endpoints.svg
+│
+├── ESP-CAM-MODULE/
+│   ├── CameraWebServer.ino   # Camera initialization and Wi-Fi setup
+│   ├── app_httpd.cpp         # Camera HTTP routes and stream server
+│   ├── board_config.h        # Selected camera board profile
+│   ├── camera_pins.h         # Camera GPIO pin mappings
+│   ├── camera_index.h        # Embedded camera web interface
+│   ├── ci.json
+│   └── partitions.csv
 │
 ├── backend/
-│   ├── package.json       # Backend dependencies and start script
-│   ├── package-lock.json
-│   ├── server.js          # Express upload route and WebSocket server
-│   └── uploads/           # Created locally; stores uploaded visitor images
+│   ├── package.json          # Incomplete placeholder
+│   └── server.js             # Currently empty
 │
 ├── frontend/
-│   ├── package.json       # React and Vite dependencies/scripts
-│   ├── index.html
-│   ├── vite.config.js
-│   └── src/
-│       ├── App.jsx        # Doorbell alert and visitor image UI
-│       ├── App.css        # Dashboard styles
-│       ├── main.jsx       # React entry point
-│       └── index.js
+│   └── package.json          # Currently empty
 │
-├── esp_doorbell.ino       # ESP32-CAM firmware
+├── extrainfo.txt
+├── LICENSE
 └── README.md
-```
-
-The `uploads/` folder is created locally and is not included as source code; create it before starting the backend if it does not already exist.
-
-## Visual Assets
-
-The diagrams in `assets/` are original, repository-specific SVG illustrations. They are designed to make the hardware, communication flow, and known integration issue easy to understand; they are not photographs or screenshots of a running deployment.
+~~~
 
 ## Troubleshooting
 
 | Problem | What to check |
 |---|---|
-| Backend does not start | Run `npm install` inside `backend/` and check whether port 5000 or 8080 is already in use. |
-| Upload fails or `req.file` is missing | Confirm that the request is `multipart/form-data` with a file field named `image`, or modify the backend to accept the raw JPEG sent by the current firmware. |
-| `ENOENT` or upload-directory error | Create `backend/uploads/` and start the backend from the `backend/` directory. |
-| ESP32-CAM cannot reach the server | Check Wi-Fi connection, use the computer's LAN IP in `serverUrl`, and confirm that the computer firewall allows the required ports. |
-| Camera initialization fails | Confirm the selected board and AI Thinker pin mapping, check the camera connection, and provide stable power. |
-| Dashboard receives no alert | Confirm the backend is running and that the browser can connect to WebSocket port 8080. |
-| Alert appears but image does not load | Check that the upload succeeded and that the image URL points to the backend host and port 5000. |
+| ESP32-CAM does not connect to Wi-Fi | Verify the SSID/password, signal strength, and 2.4 GHz network availability. |
+| Camera initialization fails | Check the selected AI Thinker board profile, camera ribbon connection, PSRAM setting, and power supply. |
+| Serial Monitor shows no output | Select the correct COM port and use 115200 baud. |
+| Browser cannot open the camera page | Use the IP printed by the board, keep the client on the same reachable network, and check router isolation/firewall settings. |
+| Camera page opens but stream fails | Try the stream URL with port 81 and check whether the network allows access to that port. |
+| Image is unstable or board resets | Use a stable power supply and short, secure connections. |
 
-## Security Notes
+## Security notes
 
-This repository is a local-network prototype, not a production-ready door access system.
+- The camera sketch uses Wi-Fi credentials in source code. Replace any credentials that have been exposed in a public commit.
+- The camera server does not implement application-level login in this project. Anyone who can reach the device on the network may be able to access its camera interface.
+- Keep the prototype on a trusted local network. Do not expose the camera directly to the public internet without adding authentication, encryption, and access controls.
+- Avoid publishing private camera feeds, network names, passwords, or other secrets in screenshots and commits.
 
-- The firmware contains Wi-Fi credentials in source code. Use private test credentials and do not commit real passwords.
-- The backend currently has no user authentication or authorization.
-- Uploaded images are served as static files and may be accessible to anyone who can reach the backend.
-- Add file-type and file-size validation before accepting uploads from untrusted clients.
-- Before exposing the application to the public internet, add authentication, HTTPS/WSS, secure configuration, and appropriate access controls for visitor images.
+## Roadmap
 
-## Possible Improvements
+The following are ideas for the next development phase, not features currently implemented:
 
-- Make the ESP32-CAM and backend use the same image-upload format.
-- Move network addresses and other configuration out of source files.
-- Add authentication and access control for the dashboard and stored images.
-- Add upload validation, file-size limits, and better error reporting.
-- Add a database or managed object storage if persistent, searchable image history is required.
-- Add timestamps and clearer visitor-event history to the dashboard.
+- [ ] Add a physical doorbell push button and debounce handling.
+- [ ] Send a visitor event from the ESP32-CAM to a Node.js / Express API.
+- [ ] Build a React dashboard for camera access and visitor events.
+- [ ] Add secure user authentication and device authorization.
+- [ ] Store event metadata and visitor history in a database.
+- [ ] Add browser or mobile notifications for doorbell events.
+- [ ] Add environment-based configuration and deployment documentation.
 
----
+## License
+
+This repository includes a GNU General Public License v3.0 license file. See LICENSE for the exact terms.
 
 ## Author
 
-**Anurag**  
-GitHub: [@CodeX-Anurag](https://github.com/CodeX-Anurag)
+**Anurag** · [GitHub](https://github.com/CodeX-Anurag)
 
-Project repository: [CodeX-Anurag/mern-doorbell](https://github.com/CodeX-Anurag/mern-doorbell)
+<p align="center">
+  <sub>Built as an embedded-systems and IoT learning project.</sub>
+</p>

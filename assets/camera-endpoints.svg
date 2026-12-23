@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="610" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc">
+<title id="title">ESP32-CAM camera server endpoints</title>
+<desc id="desc">Map of the current ESP32 camera web server routes, with the camera control interface on port 80 and the MJPEG stream on port 81.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08182e"/><stop offset="1" stop-color="#111a37"/></linearGradient>
+ <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#15385c"/><stop offset="1" stop-color="#10233f"/></linearGradient>
+</defs>
+<rect width="1200" height="610" rx="24" fill="url(#bg)"/>
+<text x="58" y="68" font-family="Arial" font-size="30" font-weight="700" fill="#f8fafc">Camera server route map</text>
+<text x="58" y="99" font-family="Arial" font-size="16" fill="#94a3b8">Routes registered by ESP-CAM-MODULE/app_httpd.cpp</text>
+<rect x="58" y="133" width="1084" height="54" rx="12" fill="#164e63" stroke="#22d3ee" stroke-width="2"/>
+<text x="84" y="168" font-family="Arial" font-size="20" font-weight="700" fill="#cffafe">MAIN CAMERA SERVER</text>
+<text x="1107" y="168" text-anchor="end" font-family="Arial" font-size="20" font-weight="700" fill="#fff">PORT 80</text>
+<g font-family="Arial">
+ <g transform="translate(58 211)">
+  <rect width="336" height="92" rx="13" fill="url(#card)" stroke="#2d6d98"/>
+  <text x="22" y="34" font-size="24" font-weight="700" fill="#67e8f9">GET /</text>
+  <text x="22" y="62" font-size="16" fill="#e2e8f0">Embedded camera control page</text>
+ </g>
+ <g transform="translate(432 211)">
+  <rect width="336" height="92" rx="13" fill="url(#card)" stroke="#2d6d98"/>
+  <text x="22" y="34" font-size="24" font-weight="700" fill="#67e8f9">GET /capture</text>
+  <text x="22" y="62" font-size="16" fill="#e2e8f0">Capture a still JPEG image</text>
+ </g>
+ <g transform="translate(806 211)">
+  <rect width="336" height="92" rx="13" fill="url(#card)" stroke="#2d6d98"/>
+  <text x="22" y="34" font-size="24" font-weight="700" fill="#67e8f9">GET /status</text>
+  <text x="22" y="62" font-size="16" fill="#e2e8f0">Read current camera status</text>
+ </g>
+ <g transform="translate(58 325)">
+  <rect width="336" height="92" rx="13" fill="url(#card)" stroke="#2d6d98"/>
+  <text x="22" y="34" font-size="24" font-weight="700" fill="#67e8f9">GET /control</text>
+  <text x="22" y="62" font-size="16" fill="#e2e8f0">Update camera settings</text>
+ </g>
+ <g transform="translate(432 325)">
+  <rect width="336" height="92" rx="13" fill="url(#card)" stroke="#2d6d98"/>
+  <text x="22" y="34" font-size="24" font-weight="700" fill="#67e8f9">GET /resolution</text>
+  <text x="22" y="62" font-size="16" fill="#e2e8f0">Change frame size / resolution</text>
+ </g>
+ <g transform="translate(806 325)">
+  <rect width="336" height="92" rx="13" fill="url(#card)" stroke="#2d6d98"/>
+  <text x="22" y="34" font-size="24" font-weight="700" fill="#67e8f9">GET /bmp • /xclk</text>
+  <text x="22" y="62" font-size="16" fill="#e2e8f0">BMP output and clock control</text>
+ </g>
+</g>
+<rect x="58" y="449" width="1084" height="54" rx="12" fill="#312e81" stroke="#818cf8" stroke-width="2"/>
+<text x="84" y="484" font-family="Arial" font-size="20" font-weight="700" fill="#e0e7ff">SEPARATE STREAM SERVER</text>
+<text x="1107" y="484" text-anchor="end" font-family="Arial" font-size="20" font-weight="700" fill="#fff">PORT 81</text>
+<rect x="58" y="525" width="1084" height="58" rx="13" fill="#1e1b4b" stroke="#6366f1" stroke-width="2"/>
+<text x="86" y="561" font-family="Arial" font-size="25" font-weight="700" fill="#c7d2fe">GET /stream</text>
+<text x="1112" y="561" text-anchor="end" font-family="Arial" font-size="17" fill="#e0e7ff">MJPEG live video stream</text>
+</svg>
